@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using System.Net;
+using CompanyInsights.Api.Integrations.CompetitorPricing;
 using CompanyInsights.Api.Integrations.Kvk;
 using CompanyInsights.Api.Tests.Integrations;
 using Microsoft.AspNetCore.Hosting;
@@ -34,24 +35,35 @@ public sealed class IntegrationClientRegistrationTests
         var company = await kvkClient.GetCompanyAsync("68142297", TestContext.Current.CancellationToken);
 
         company.ShouldBeNull();
+
+        // Both clients derive their deadlines from the same shared helper, but each has its own
+        // pipeline built from its own options, so a constraint can hold for one and not the other.
+        var pricingClient = factory.Services.GetRequiredService<ICompetitorPricingClient>();
+        var prices = await pricingClient.GetPricingAsync("68142297", TestContext.Current.CancellationToken);
+
+        prices.ShouldBeNull();
     }
 
     [Fact]
-    public void ResolvesTheFakeWhenFakesAreEnabled()
+    public void ResolvesTheFakesWhenFakesAreEnabled()
     {
         using var factory = CreateFactory(useFakes: true, timeoutSeconds: 10);
         using var httpClient = factory.CreateClient();
 
         factory.Services.GetRequiredService<IKvkClient>().ShouldBeOfType<FakeKvkClient>();
+        factory.Services.GetRequiredService<ICompetitorPricingClient>()
+            .ShouldBeOfType<FakeCompetitorPricingClient>();
     }
 
     [Fact]
-    public void ResolvesTheHttpClientWhenFakesAreDisabled()
+    public void ResolvesTheHttpClientsWhenFakesAreDisabled()
     {
         using var factory = CreateFactory(useFakes: false, timeoutSeconds: 10);
         using var httpClient = factory.CreateClient();
 
         factory.Services.GetRequiredService<IKvkClient>().ShouldBeOfType<KvkHttpClient>();
+        factory.Services.GetRequiredService<ICompetitorPricingClient>()
+            .ShouldBeOfType<CompetitorPricingHttpClient>();
     }
 
     private static WebApplicationFactory<Program> CreateFactory(bool useFakes, int timeoutSeconds)
