@@ -18,12 +18,15 @@ public sealed class CompetitorPricingOptions
     public const string SectionName = "Integrations:CompetitorPricing";
 
     /// <summary>
-    /// The provider's base address. Must be absolute, because it is assigned to
-    /// <c>HttpClient.BaseAddress</c>, which silently produces unusable request URIs otherwise.
+    /// The provider's base address, which is assigned to <c>HttpClient.BaseAddress</c>.
     /// </summary>
-    [Required(AllowEmptyStrings = false)]
-    [AbsoluteUri]
-    public string BaseUrl { get; set; } = string.Empty;
+    /// <remarks>
+    /// See <see cref="KvkOptions.BaseUrl"/> for why this is a <see cref="Uri"/>, why the absolute
+    /// check lives in the options registration rather than on the property, and why it is declared
+    /// non-nullable.
+    /// </remarks>
+    [Required]
+    public Uri BaseUrl { get; set; } = null!;
 
     /// <summary>
     /// How long a single request to the provider may take before it is abandoned.
