@@ -6,6 +6,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- The integration clients and their wire contracts are internal; the tests that cover them
+         live in the mirrored folders of this project's test assembly. -->
+    <InternalsVisibleTo Include="CompanyInsights.Api.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="FluentValidation" />
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />

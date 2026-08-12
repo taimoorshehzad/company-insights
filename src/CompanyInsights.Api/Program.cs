@@ -5,6 +5,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 
 builder.Services.AddIntegrationOptions(builder.Configuration);
+builder.Services.AddIntegrationClients(builder.Configuration);
 
 // ProblemDetails is the single response shape for every failure the API returns; registering it
 // here also lets the built-in exception and status-code middleware emit it without extra wiring.
