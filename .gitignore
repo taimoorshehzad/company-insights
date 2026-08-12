@@ -1,0 +1,117 @@
+## Build output
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+build/
+bld/
+
+## Test results and coverage
+[Tt]est[Rr]esult*/
+TestResults/
+*.trx
+*.coverage
+*.coverlet.json
+coverage*.json
+coverage*.xml
+coverage*.info
+*.opencover.xml
+BenchmarkDotNet.Artifacts/
+
+## Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.userprefs
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.dotCover
+*.DotSettings.user
+*.ncrunch*
+_ReSharper*/
+
+## NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+.nuget/
+project.lock.json
+project.fragment.lock.json
+
+## MSBuild / Roslyn
+*.binlog
+*.tlog
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.pdb
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*_wpftmp.csproj
+*.log
+*.vspscc
+*.vssscc
+.builds
+
+## Publish / deployment
+*.publishsettings
+PublishScripts/
+*.azurePubxml
+*.pubxml
+*.pubxml.user
+
+## ASP.NET local secrets
+*.dbmdl
+*.jfm
+appsettings.*.local.json
+secrets.json
+
+## OS noise
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+## Local agent configuration and session artefacts
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/local/
+.mcp.local.json
+
+## Planning notes, scratch files, and source briefs — never committed
+/notes/
+/scratch/
+/plans/
+/.scratch/
+*.scratch.md
+*.notes.md
+*.plan.md
+[Tt][Oo][Dd][Oo].md
+[Nn][Oo][Tt][Ee][Ss].md
+[Ss][Cc][Rr][Aa][Tt][Cc][Hh].md
+[Aa]ssignment*
+[Bb]rief*

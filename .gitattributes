@@ -1,0 +1,22 @@
+* text=auto
+
+*.cs text diff=csharp
+*.csproj text
+*.props text
+*.targets text
+*.sln text eol=crlf
+*.json text
+*.md text
+*.yml text
+*.yaml text
+*.editorconfig text
+*.gitattributes text
+*.gitignore text
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.dll binary
+*.exe binary
+*.snk binary
