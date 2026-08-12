@@ -57,14 +57,15 @@ Solution `CompanyInsights.sln`, root namespace `CompanyInsights.Api`.
   `CLAUDE.md` is committed; nothing else generated for your own bookkeeping is.
 - **Never** commit the original assignment brief or any file derived from it verbatim.
   It is gitignored. Restate requirements in your own words in the docs instead.
-- Conventional-style subject lines, imperative mood, under 72 characters:
-  `feat: add competitor pricing endpoint`.
-- Subject line only. No commit body, no bullet lists, no "why" paragraphs, unless
-  the commit encodes a decision that isn't obvious from the diff — then one or two
-  sentences, no bullets.  
+- Conventional-style subject lines, imperative mood: `feat: add competitor pricing
+  endpoint`, `test: cover gas and electricity unit mapping`.
 - **Work in phases.** One commit per completed, tested phase — not per file, not one
   commit for the whole assignment. Do not commit a phase until its tests pass and the
   solution builds clean.
+- **Never commit without showing the diff first.** When a phase is done and the build
+  and tests are green, run `git add` for the intended files, show the staged diff, state
+  the commit message you intend to use, and stop. Wait for explicit approval before
+  running `git commit`. Do not chain add-and-commit in one step.
 - **Local only.** Never run `git push`, never add a remote, never open a PR. The final
   push is done by hand.
 - **Never rewrite history.** No `rebase`, `reset --hard`, `commit --amend`, or
