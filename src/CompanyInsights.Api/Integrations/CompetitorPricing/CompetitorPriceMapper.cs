@@ -14,14 +14,13 @@ namespace CompanyInsights.Api.Integrations.CompetitorPricing;
 /// is expected on any given item.
 /// </para>
 /// <para>
-/// Anything else is dropped rather than defaulted, and this is the deliberate part. A missing unit
-/// cannot be filled in with a guess, and a missing price cannot be filled in with zero: zero is a
-/// real price, and a consumer comparing offers would read it as the cheapest one on the market. An
-/// item with both decimals populated is dropped for the same reason — the two values disagree about
-/// what the product is, and picking either one would be inventing an answer the provider did not
-/// give. An item with no currency is dropped because an amount that cannot be denominated cannot be
-/// displayed or compared, and one with no product because a price that names nothing cannot be
-/// attributed to anything.
+/// Anything else is dropped rather than defaulted. A missing unit cannot be filled in with a guess,
+/// and a missing price cannot be filled in with zero: zero is a real price, and a consumer comparing
+/// offers would read it as the cheapest one on the market. An item with both decimals populated is
+/// dropped for the same reason — the two values disagree about what the product is, and picking
+/// either one would be inventing an answer the provider did not give. An item with no currency is
+/// dropped because an amount that cannot be denominated cannot be displayed or compared, and one
+/// with no product because a price that names nothing cannot be attributed to anything.
 /// </para>
 /// <para>
 /// Every drop is logged, and each reason has wording of its own, so a log line says which rule

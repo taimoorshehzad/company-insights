@@ -5,9 +5,8 @@ namespace CompanyInsights.Api.Integrations.CompetitorPricing;
 /// </summary>
 /// <remarks>
 /// Named constants rather than literals because these strings are part of the published contract:
-/// a consumer formatting or comparing a price reads them, so a typo in one of them is a contract
-/// break rather than a cosmetic slip. They are shared by the mapping, the fake and the tests so
-/// that all three cannot drift apart.
+/// a consumer formatting or comparing a price reads them, so a typo is a contract break rather than
+/// a cosmetic slip.
 /// </remarks>
 internal static class EnergyUnits
 {

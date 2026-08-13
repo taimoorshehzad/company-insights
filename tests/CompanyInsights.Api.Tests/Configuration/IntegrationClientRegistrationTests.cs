@@ -28,10 +28,9 @@ public sealed class IntegrationClientRegistrationTests
         var kvkClient = factory.Services.GetRequiredService<IKvkClient>();
 
         // The pipeline is built on the first request through it, not when the client is resolved,
-        // so its options are validated here and nowhere earlier. The standard handler constrains
-        // the attempt timeout, the total timeout and the circuit breaker's sampling window against
-        // one another; all three are derived from TimeoutSeconds, so the whole configured range has
-        // to be exercised to know the derivation is sound at its edges.
+        // so this is where its options are validated. The handler constrains the attempt timeout,
+        // total timeout and circuit breaker sampling window against one another, and all three are
+        // derived from TimeoutSeconds, so the range has to be exercised at its edges.
         var company = await kvkClient.GetCompanyAsync("68142297", TestContext.Current.CancellationToken);
 
         company.ShouldBeNull();

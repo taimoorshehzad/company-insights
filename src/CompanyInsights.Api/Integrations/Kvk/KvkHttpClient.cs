@@ -72,8 +72,6 @@ internal sealed class KvkHttpClient : IKvkClient
             var company = await response.Content.ReadFromJsonAsync<KvkCompanyResponse>(cancellationToken);
 
             // A null company here means the body was the literal JSON null rather than an object.
-            // Both load-bearing fields are checked together because either one missing makes the
-            // record unusable for the same reason.
             if (company is null
                 || string.IsNullOrWhiteSpace(company.KvkNumber)
                 || string.IsNullOrWhiteSpace(company.Name))

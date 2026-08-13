@@ -40,10 +40,6 @@ namespace CompanyInsights.Api.Integrations.Kvk;
 ///   </item>
 /// </list>
 /// <para>
-/// The three failure numbers deliberately end in the HTTP status each one produces, so a developer
-/// exercising the API by hand can pick the outcome they want without consulting this file.
-/// </para>
-/// <para>
 /// The companies are invented. Their names, streets, postal codes and registration numbers do not
 /// refer to real businesses.
 /// </para>

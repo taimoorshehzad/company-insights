@@ -6,9 +6,8 @@ namespace CompanyInsights.Api.ErrorHandling;
 /// </summary>
 /// <remarks>
 /// <para>
-/// This is deliberately not used for "the thing you asked about does not exist". A company that is
-/// absent from the register is a normal outcome the caller asked a fair question to get, and the
-/// clients express it as a null return instead.
+/// Not used for a record that simply does not exist. A company absent from the register is a normal
+/// outcome, which the clients express as a null return instead.
 /// </para>
 /// <para>
 /// Translated to <c>502 Bad Gateway</c> by the global exception handler. Note that

@@ -19,9 +19,8 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 
-// Gives the bodyless results the endpoints return — a 404 from Results.NotFound — the same
-// ProblemDetails shape as the failures the exception handler writes, so a caller parses one format
-// whatever went wrong.
+// Gives the bodyless results the endpoints return — a 404 from Results.NotFound — a ProblemDetails
+// body, so a caller parses one media type whatever went wrong.
 app.UseStatusCodePages();
 
 app.MapOpenApi();
@@ -33,7 +32,7 @@ app.Run();
 /// Hosts the API's top-level statements.
 /// </summary>
 /// <remarks>
-/// Declared explicitly so the implicitly generated entry-point class is public, which is what
-/// <c>WebApplicationFactory&lt;Program&gt;</c> needs to boot the real host in the endpoint tests.
+/// Declared explicitly so the entry-point class is unambiguously public to
+/// <c>WebApplicationFactory&lt;Program&gt;</c>, which boots the real host in the endpoint tests.
 /// </remarks>
 public partial class Program;

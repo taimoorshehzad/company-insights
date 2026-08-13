@@ -7,19 +7,12 @@ namespace CompanyInsights.Api.Services;
 /// Answers competitor pricing lookups for the endpoints.
 /// </summary>
 /// <remarks>
-/// <para>
-/// This service deliberately does no mapping. The unit and currency mapping lives in
+/// This service does no mapping. The unit and currency mapping lives in
 /// <see cref="CompetitorPriceMapper"/>, below the client interface, so that
 /// <see cref="CompetitorPricingHttpClient"/> and <see cref="FakeCompetitorPricingClient"/> run one
-/// shared code path over their respective data. Lifting that mapping up to here would give the fake
-/// nothing to exercise, and the rule that drops an uninterpretable price item would stop being
-/// observable anywhere but the tests. It stays where it is.
-/// </para>
-/// <para>
-/// What remains is a seam rather than a transformation: the endpoint depends on a service like its
-/// counterpart does, and anything this lookup later needs to combine or decide has an obvious place
-/// to go. Passing the call through unchanged is the honest implementation of that today.
-/// </para>
+/// shared code path over their respective data. Lifting it up to here would give the fake nothing
+/// to exercise, and the rule that drops an uninterpretable price item would stop being observable
+/// outside the tests. What remains is a seam rather than a transformation.
 /// </remarks>
 internal sealed class CompetitorPricingService : ICompetitorPricingService
 {

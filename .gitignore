@@ -96,13 +96,13 @@ ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 
-## Local agent configuration and session artefacts
+## Local tool configuration
 CLAUDE.local.md
 .claude/settings.local.json
 .claude/local/
 .mcp.local.json
 
-## Planning notes, scratch files, and source briefs — never committed
+## Local notes and scratch files
 /notes/
 /scratch/
 /plans/

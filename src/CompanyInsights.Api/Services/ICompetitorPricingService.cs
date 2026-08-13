@@ -21,10 +21,10 @@ internal interface ICompetitorPricingService
     /// record with an empty price list is a different answer from null and is passed on as such.
     /// </returns>
     /// <exception cref="ErrorHandling.UpstreamTimeoutException">
-    /// The provider did not answer in time. Raised by the client and left alone here.
+    /// The provider did not answer in time.
     /// </exception>
     /// <exception cref="ErrorHandling.UpstreamException">
-    /// The provider failed or returned something unusable. Raised by the client and left alone here.
+    /// The provider failed or returned something unusable.
     /// </exception>
     Task<CompetitorPricesDto?> GetPricingAsync(string kvkNumber, CancellationToken cancellationToken);
 }

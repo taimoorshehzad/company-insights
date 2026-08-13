@@ -22,10 +22,10 @@ internal interface ICompanyService
     /// than a failure.
     /// </returns>
     /// <exception cref="ErrorHandling.UpstreamTimeoutException">
-    /// The register did not answer in time. Raised by the client and left alone here.
+    /// The register did not answer in time.
     /// </exception>
     /// <exception cref="ErrorHandling.UpstreamException">
-    /// The register failed or returned something unusable. Raised by the client and left alone here.
+    /// The register failed, could not be reached, or returned a record with no name.
     /// </exception>
     Task<CompanyDto?> GetCompanyAsync(string kvkNumber, CancellationToken cancellationToken);
 }

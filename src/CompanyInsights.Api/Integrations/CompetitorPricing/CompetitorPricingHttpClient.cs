@@ -89,8 +89,8 @@ internal sealed class CompetitorPricingHttpClient : ICompetitorPricingClient
                     "The pricing provider returned a record without a companyId.");
             }
 
-            // An absent prices array is not a failure: the provider knows the company but is
-            // quoting nothing for it, which is a real answer and distinct from the 404 above.
+            // An absent prices array is not a failure: the provider knows the company and quotes
+            // nothing for it, which is distinct from the 404 above.
             var prices = CompetitorPriceMapper.MapPrices(payload.Prices, kvkNumber, _logger);
 
             _logger.LogInformation(
@@ -98,9 +98,8 @@ internal sealed class CompetitorPricingHttpClient : ICompetitorPricingClient
                 prices.Count,
                 kvkNumber);
 
-            // The requested number is echoed rather than the provider's companyId. They denote the
-            // same company, but only the requested one is guaranteed to match what the caller asked
-            // about, and correlating the response with the request is what the field is for.
+            // The requested number is echoed rather than the provider's companyId: only the
+            // requested one is guaranteed to match what the caller asked about.
             return new CompetitorPricesDto { KvkNumber = kvkNumber, Prices = prices };
         }
         catch (OperationCanceledException exception) when (!cancellationToken.IsCancellationRequested)

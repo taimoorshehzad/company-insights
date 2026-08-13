@@ -46,21 +46,14 @@ public static class IntegrationOptionsExtensions
     /// <remarks>
     /// <para>
     /// The message names the full configuration path because the two integrations are configured
-    /// identically; without it, an operator reading the startup failure cannot tell which of them
-    /// is wrong.
+    /// identically; without it, an operator reading the startup failure cannot tell which is wrong.
     /// </para>
     /// <para>
-    /// The pattern match this accompanies also covers null, which reaches the delegate when the
-    /// key is absent and when it is blank — the configuration binder converts empty strings to
-    /// null rather than failing. <c>[Required]</c> reports the same case in its own words, so both
-    /// messages surface together and the operator sees that the setting is missing as well as what
-    /// it should have looked like.
-    /// </para>
-    /// <para>
-    /// A value that cannot be parsed as a URI at all never reaches this delegate: the binder
-    /// throws while constructing the options, and because <c>ValidateOnStart</c> is what forces
-    /// that construction, the process still refuses to start. The exception is the binder's rather
-    /// than this one, and it already names the configuration path.
+    /// The pattern match this accompanies must also handle null, which reaches the delegate when the
+    /// key is absent or blank — the configuration binder converts empty strings to null rather than
+    /// failing. A value that cannot be parsed as a URI at all never reaches it: the binder throws
+    /// while constructing the options, and <c>ValidateOnStart</c> forces that construction, so the
+    /// process still refuses to start.
     /// </para>
     /// </remarks>
     /// <param name="sectionName">The configuration section the base address belongs to.</param>

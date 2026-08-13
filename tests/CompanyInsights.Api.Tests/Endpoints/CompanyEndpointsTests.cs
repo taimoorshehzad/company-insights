@@ -94,8 +94,8 @@ public sealed class CompanyEndpointsTests : IClassFixture<ApiFactory>
             string.Format(routeTemplate, FakeKvkClient.NotFoundKvkNumber),
             TestContext.Current.CancellationToken);
 
-        // The handlers return a bodyless Results.NotFound; UseStatusCodePages gives it the same
-        // ProblemDetails shape as every other failure, so a caller parses one format throughout.
+        // The handlers return a bodyless Results.NotFound; UseStatusCodePages gives it a
+        // ProblemDetails body, so a caller parses one media type throughout.
         response.StatusCode.ShouldBe(HttpStatusCode.NotFound);
         await ShouldBeAProblemDocument(response, 404);
     }
