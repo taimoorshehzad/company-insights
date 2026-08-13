@@ -3,15 +3,13 @@
 CompanyInsights: a .NET 10 minimal API exposing Dutch KVK company lookup and competitor
 energy pricing, backed by two external integrations that are faked for local runs.
 
-This is a public repository. Never name, reference, or hint at a specific employer,
-client, or hiring company anywhere — not in code, namespaces, comments, docs, commit
-messages, config, or sample data. Describe the context generically ("a B2B energy
-retailer") if context is needed at all.
+This is a public repository. Do not name or reference any specific company, employer, or
+client anywhere: not in code, namespaces, comments, docs, commit messages, config, or
+sample data.
 
-Never describe the repository as a take-home, assignment, exercise, interview task,
-challenge, or submission — in the README, design doc, code comments, or commit messages.
-Write everything as a reference implementation of an integration service. Scope
-decisions are engineering trade-offs, not "out of scope for this exercise".
+Write everything as a reference implementation of an integration service. Scope decisions
+are engineering trade-offs stated on their own terms, never framed as limits imposed from
+outside.
 
 ## Structure
 
@@ -49,13 +47,10 @@ Solution `CompanyInsights.sln`, root namespace `CompanyInsights.Api`.
 
 ## Git
 
-- **Never** add `Co-Authored-By: Claude`, `Generated with Claude Code`, or any similar
-  attribution to commit messages, PR descriptions, or file headers. Commits are authored
-  by the repository owner only.
+- Commit messages carry no tool attribution trailers. AI usage is documented in
+  `docs/ai-usage.md` rather than repeated in metadata.
 - **Never** commit planning files, scratch notes, task lists, or session artefacts.
-  `CLAUDE.md` is committed; nothing else generated for your own bookkeeping is.
-- **Never** commit the original requirements brief or any file derived from it verbatim.
-  It is gitignored. Restate requirements in your own words in the docs instead.
+  `CLAUDE.md` is committed; nothing else generated for bookkeeping is.
 - Conventional-style subject lines, imperative mood: `feat: add competitor pricing
   endpoint`, `test: cover gas and electricity unit mapping`.
 - **Work in phases.** One commit per completed, tested phase — not per file, not one
