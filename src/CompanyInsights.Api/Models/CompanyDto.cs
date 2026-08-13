@@ -22,18 +22,26 @@ public sealed record CompanyDto
     public required string CompanyName { get; init; }
 
     /// <summary>
-    /// The postal code of the company's registered address, in Dutch <c>1234 AB</c> form.
+    /// The postal code of the company's registered address, in Dutch <c>1234 AB</c> form, or
+    /// <see langword="null"/> when the register does not hold one.
     /// </summary>
-    public required string PostalCode { get; init; }
+    /// <remarks>
+    /// Nullable because the register genuinely omits address fields for some registrations, and the
+    /// honest way to say "not known" is to say nothing. An empty string would claim the register
+    /// holds a blank postal code, which is a different and false statement.
+    /// </remarks>
+    public required string? PostalCode { get; init; }
 
     /// <summary>
-    /// The city of the company's registered address.
+    /// The city of the company's registered address, or <see langword="null"/> when the register
+    /// does not hold one. Null means not known, as with <see cref="PostalCode"/>.
     /// </summary>
-    public required string City { get; init; }
+    public required string? City { get; init; }
 
     /// <summary>
-    /// The company's line of business as classified by the register. Free text rather than a code,
-    /// because it is intended for display rather than for branching on.
+    /// The company's line of business as classified by the register, or <see langword="null"/> when
+    /// the register has not classified it. Free text rather than a code, because it is intended for
+    /// display rather than for branching on.
     /// </summary>
-    public required string Industry { get; init; }
+    public required string? Industry { get; init; }
 }

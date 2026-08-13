@@ -84,6 +84,9 @@ Solution `CompanyInsights.sln`, root namespace `CompanyInsights.Api`.
   Upstream failures throw and are translated by the global exception handler.
 - Status mapping: 400 invalid KVK number, 404 not found, 502 upstream error,
   504 upstream timeout. Everything via ProblemDetails.
+- Never round-trip source files through PowerShell string operations; it corrupts
+  non-ASCII characters (em dashes in XML docs) without failing the build. Use the
+  editing tools directly.
 
 ## Testing
 

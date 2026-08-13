@@ -9,6 +9,12 @@
     <!-- The integration clients and their wire contracts are internal; the tests that cover them
          live in the mirrored folders of this project's test assembly. -->
     <InternalsVisibleTo Include="CompanyInsights.Api.Tests" />
+
+    <!-- NSubstitute builds its substitutes with Castle DynamicProxy, which emits them into this
+         dynamic assembly at run time. Without this, the service tests cannot substitute the
+         internal client interfaces at all: the generated proxy would be unable to see the
+         interface it is meant to implement. -->
+    <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
   </ItemGroup>
 
   <ItemGroup>

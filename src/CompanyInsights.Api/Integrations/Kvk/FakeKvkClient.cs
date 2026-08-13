@@ -56,6 +56,12 @@ internal sealed class FakeKvkClient : IKvkClient
     /// <summary>A second registration number that resolves to a different company.</summary>
     internal const string SecondCompanyKvkNumber = "74036518";
 
+    // These three numbers are reserved so that every status the API can return is reachable
+    // through the fakes: 404, 502 and 504 each have a number that produces it. The endpoint tests
+    // rely on that, and so does anyone exercising the API by hand. All three are valid eight-digit
+    // values on purpose — a number that failed validation would be answered with a 400 and would
+    // never reach the client at all, testing the validator instead of the mapping.
+
     /// <summary>A registration number no company is registered under.</summary>
     internal const string NotFoundKvkNumber = "00000404";
 
