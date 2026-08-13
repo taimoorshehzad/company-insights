@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.Net;
 using CompanyInsights.Api.Integrations.CompetitorPricing;
 using CompanyInsights.Api.Integrations.Kvk;
