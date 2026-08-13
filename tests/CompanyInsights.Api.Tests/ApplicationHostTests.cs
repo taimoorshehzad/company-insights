@@ -17,9 +17,7 @@ public sealed class ApplicationHostTests(WebApplicationFactory<Program> factory)
     {
         using var client = _factory.CreateClient();
 
-        using var response = await client.GetAsync(
-            "/openapi/v1.json",
-            TestContext.Current.CancellationToken);
+        using var response = await client.GetAsync("/openapi/v1.json", TestContext.Current.CancellationToken);
 
         response.IsSuccessStatusCode.ShouldBeTrue();
     }
