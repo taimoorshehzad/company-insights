@@ -42,8 +42,7 @@ Solution `CompanyInsights.sln`, root namespace `CompanyInsights.Api`.
 - XML doc comments on every public type and public method: `<summary>`, plus `<param>`
   and `<returns>` where they carry information the signature doesn't.
 - Document the *why*, not the *what*. `<summary>Gets the company.</summary>` on
-  `GetCompanyAsync` is noise — say what a null return means, which failures throw, and
-  whether the result is cached.
+  `GetCompanyAsync` is noise — say what a null return means and which failures throw.
 - Non-obvious decisions get an inline comment: the unit/currency mapping, skipping
   price items with no recognised unit, the fake/real client switch.
 - No commented-out code. No `// TODO` left in the final state.
@@ -55,12 +54,12 @@ Solution `CompanyInsights.sln`, root namespace `CompanyInsights.Api`.
   by the repository owner only.
 - **Never** commit planning files, scratch notes, task lists, or session artefacts.
   `CLAUDE.md` is committed; nothing else generated for your own bookkeeping is.
-- **Never** commit the original assignment brief or any file derived from it verbatim.
+- **Never** commit the original requirements brief or any file derived from it verbatim.
   It is gitignored. Restate requirements in your own words in the docs instead.
 - Conventional-style subject lines, imperative mood: `feat: add competitor pricing
   endpoint`, `test: cover gas and electricity unit mapping`.
 - **Work in phases.** One commit per completed, tested phase — not per file, not one
-  commit for the whole assignment. Do not commit a phase until its tests pass and the
+  commit for the whole project. Do not commit a phase until its tests pass and the
   solution builds clean.
 - **Never commit without showing the diff first.** When a phase is done and the build
   and tests are green, run `git add` for the intended files, show the staged diff, state
@@ -80,7 +79,7 @@ Solution `CompanyInsights.sln`, root namespace `CompanyInsights.Api`.
 - `decimal` for all money and price values. Never `double` or `float`.
 - `CancellationToken` threaded through every async path, no exceptions.
 - `IOptions<T>` with `ValidateOnStart()` for integration configuration.
-- Typed `HttpClient` + `AddStandardResilienceHandler()`. `HybridCache` for caching.
+- Typed `HttpClient` + `AddStandardResilienceHandler()`.
 - "Company not found" is a normal outcome — nullable return, not an exception.
   Upstream failures throw and are translated by the global exception handler.
 - Status mapping: 400 invalid KVK number, 404 not found, 502 upstream error,
@@ -98,6 +97,12 @@ Solution `CompanyInsights.sln`, root namespace `CompanyInsights.Api`.
 
 ## Deliberately excluded
 
-Auth, rate limiting, persistence, OpenTelemetry, WireMock.NET. Don't add them. Document
-them in the design document as conscious scope decisions with the reasoning, not as
-things left undone.
+Auth, rate limiting, caching, persistence, OpenTelemetry, WireMock.NET. Don't add them.
+Document them in the design document as conscious scope decisions with the reasoning,
+not as things left undone.
+
+Caching specifically: no `HybridCache`, no `IMemoryCache`, no cache packages,
+registrations, options, or TTL settings anywhere in the solution. Both integrations run
+against in-process fakes, so a cache would front a stub and protect nothing real. The
+reasoning belongs in the design document — the asymmetry between near-static registry
+data and deliberately-current competitor pricing — not in the code.
